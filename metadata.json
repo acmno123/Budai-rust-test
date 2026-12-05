@@ -1,0 +1,8 @@
+{
+  "name": "布袋風雲：鹽海大盜 | Budai Coast",
+  "description": "以嘉義縣布袋鎮為背景的開放世界 3D 冒險駕駛遊戲，支援電腦版旗艦光影與手機版觸控駕駛。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
