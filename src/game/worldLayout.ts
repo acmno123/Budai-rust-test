@@ -2659,31 +2659,6 @@ export interface ChiayiCountyRoadDef {
 
 export const CHIAYI_COUNTY_ROADS: ChiayiCountyRoadDef[] = [
   {
-    id: 'county_157_liujiao_xikou',
-    name: '縣道157線（朴子—六腳蒜頭糖廠—新港—溪口—大林）',
-    routeCode: '縣157',
-    width: 16,
-    points: [
-      [9245, -9695],
-      [13800, -12980],
-      [19560, -19770],
-      [24695, -24870],
-      [30290, -24760],
-    ],
-  },
-  {
-    id: 'county_18_zhongpu',
-    name: '台18線阿里山公路（水上—中埔穀倉—觸口—阿里山）',
-    routeCode: '台18線',
-    width: 18,
-    points: [
-      [26410, -5600],
-      [37400, -5260],
-      [44995, -7260],
-      [66040, -14735],
-    ],
-  },
-  {
     id: 'county_tai17_north',
     name: '台17線西濱公路（過溝—東石漁人碼頭—鰲鼓濕地）',
     routeCode: '台17線',
@@ -3010,6 +2985,31 @@ export const CHIAYI_COUNTY_ROADS: ChiayiCountyRoadDef[] = [
     points: [
       [19780, -20120],
       [19780, -19420],
+    ],
+  },
+  {
+    id: 'county_157_liujiao_xikou',
+    name: '縣道157線（朴子—六腳蒜頭糖廠—新港—溪口—大林）',
+    routeCode: '縣157',
+    width: 16,
+    points: [
+      [9245, -9695],
+      [13800, -12980],
+      [19560, -19770],
+      [24695, -24870],
+      [30290, -24760],
+    ],
+  },
+  {
+    id: 'county_18_zhongpu',
+    name: '台18線阿里山公路（水上—中埔穀倉—觸口—阿里山）',
+    routeCode: '台18線',
+    width: 18,
+    points: [
+      [26410, -5600],
+      [37400, -5260],
+      [44995, -7260],
+      [66040, -14735],
     ],
   },
 ];
