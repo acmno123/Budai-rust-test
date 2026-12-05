@@ -1,4 +1,4 @@
-name: Deploy Rust WASM to Pages
+name: Deploy Budai GTA to GitHub Pages
 
 on:
   push:
@@ -24,7 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Rust (wasm32)
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Rust & Check Workspace
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
@@ -32,28 +37,23 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
 
-      - name: Install Trunk
-        uses: taiki-e/install-action@trunk
+      - name: Test Rust Backend & WASM Core
+        run: cargo test --workspace
+
+      - name: Build Game Frontend (Vite)
+        run: |
+          npm install
+          npm run build
+          cp dist/index.html dist/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Build Rust Frontend
-        working-directory: frontend
-        run: |
-          REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          if [[ "$REPO_NAME" == *.github.io ]]; then
-            trunk build --release --public-url "/"
-          else
-            trunk build --release --public-url "/$REPO_NAME/"
-          fi
-          cp dist/index.html dist/404.html
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'frontend/dist'
+          path: 'dist'
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
