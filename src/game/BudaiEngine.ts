@@ -2266,7 +2266,8 @@ export class BudaiEngine {
         colorHex,
         this.contactShadowTex,
         this.isSoftwareGl,
-        variant
+        variant,
+        true
       );
       populateVehicleWithNpcCrew(visual, kind, false, i + 7);
       visual.root.position.set(x, y, z);
@@ -2356,7 +2357,7 @@ export class BudaiEngine {
     ];
 
     baySpots.forEach(([bx, bz, byaw, bKind, bName, bColor, variant], idx) => {
-      const visual = createVehicleMesh(bKind, bColor, this.contactShadowTex, this.isSoftwareGl, variant);
+      const visual = createVehicleMesh(bKind, bColor, this.contactShadowTex, this.isSoftwareGl, variant, true);
       const y = this.world.groundHeightAt(bx, bz, 0);
       visual.root.position.set(bx, y, bz);
       visual.root.rotation.y = byaw;

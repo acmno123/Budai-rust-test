@@ -110,7 +110,7 @@ export interface VehicleVisual {
   paintFinish: PaintFinish;
   spoilerStyle: SpoilerStyle;
   neonColorHex: number | null;
-  paintMat: THREE.MeshPhysicalMaterial;
+  paintMat: THREE.MeshStandardMaterial;
   taillightMat: THREE.MeshStandardMaterial;
   headlightMat: THREE.MeshStandardMaterial;
   lightbarRed?: THREE.MeshStandardMaterial;
@@ -1004,7 +1004,8 @@ export function createVehicleMesh(
   primaryHex: number,
   shadowTex: THREE.Texture,
   isSoftwareGl: boolean,
-  streetVariant?: TaiwanStreetCarVariant
+  streetVariant?: TaiwanStreetCarVariant,
+  isTrafficNpc = false
 ): VehicleVisual {
   const root = new THREE.Group();
   const bodyPivot = new THREE.Group();
@@ -1016,17 +1017,25 @@ export function createVehicleMesh(
 
   const isHeroAltis60th = streetVariant?.customEdition === 'altis_60th_hybrid';
 
-  const paintMat = new THREE.MeshPhysicalMaterial({
-    color: primaryHex,
-    map: kind === 'pickup' || kind === 'police' ? getSteelTex(0xffffff) : null,
-    normalMap: isSoftwareGl ? null : getFlakeNormal(),
-    normalScale: new THREE.Vector2(isHeroAltis60th ? 0.025 : 0.06, isHeroAltis60th ? 0.025 : 0.06),
-    metalness: isHeroAltis60th ? 0.24 : kind === 'pickup' ? 0.3 : kind === 'sports' ? 0.36 : 0.32,
-    roughness: isHeroAltis60th ? 0.36 : kind === 'sports' ? 0.2 : 0.25,
-    clearcoat: isSoftwareGl ? 0.24 : isHeroAltis60th ? 0.68 : 1.0,
-    clearcoatRoughness: isHeroAltis60th ? 0.16 : 0.06,
-    envMapIntensity: isHeroAltis60th ? 0.92 : 1.08,
-  });
+  const paintMat: THREE.MeshStandardMaterial = isTrafficNpc
+    ? new THREE.MeshStandardMaterial({
+        color: primaryHex,
+        map: kind === 'pickup' || kind === 'police' ? getSteelTex(0xffffff) : null,
+        metalness: kind === 'sports' ? 0.42 : 0.3,
+        roughness: kind === 'sports' ? 0.24 : 0.32,
+        envMapIntensity: 0.85,
+      })
+    : new THREE.MeshPhysicalMaterial({
+        color: primaryHex,
+        map: kind === 'pickup' || kind === 'police' ? getSteelTex(0xffffff) : null,
+        normalMap: isSoftwareGl ? null : getFlakeNormal(),
+        normalScale: new THREE.Vector2(isHeroAltis60th ? 0.025 : 0.06, isHeroAltis60th ? 0.025 : 0.06),
+        metalness: isHeroAltis60th ? 0.24 : kind === 'pickup' ? 0.3 : kind === 'sports' ? 0.36 : 0.32,
+        roughness: isHeroAltis60th ? 0.36 : kind === 'sports' ? 0.2 : 0.25,
+        clearcoat: isSoftwareGl ? 0.24 : isHeroAltis60th ? 0.68 : 1.0,
+        clearcoatRoughness: isHeroAltis60th ? 0.16 : 0.06,
+        envMapIntensity: isHeroAltis60th ? 0.92 : 1.08,
+      });
 
   const {
     trimMat,
@@ -2588,7 +2597,7 @@ export function createVehicleMesh(
 
 // --- GLTF / GLB SUPERCAR LOADER (/public/model/scene.gltf) ---
 
-const GLTF_SUPERCAR_URL = '/model/scene.gltf';
+const GLTF_SUPERCAR_URL = `${import.meta.env.BASE_URL || '/'}model/scene.gltf`;
 let gltfSupercarTemplate: THREE.Group | null = null;
 let gltfSupercarPromise: Promise<THREE.Group | null> | null = null;
 
@@ -2655,12 +2664,10 @@ function prepareCleanGltfTemplate(rawScene: THREE.Group): THREE.Group {
   // Target realistic 4.62m supercar length & min 1.34m roof height; forward is +Z in scene.gltf
   const targetLength = 4.62;
   const scale = size.z > 0.01 ? targetLength / size.z : 0.00494;
-  const scaledHeight = size.y * scale;
-  const yScaleBoost = scaledHeight > 0.01 && scaledHeight < MIN_CAR_ROOF_HEIGHT_M ? MIN_CAR_ROOF_HEIGHT_M / scaledHeight : 1.0;
-  rawScene.scale.set(scale, scale * yScaleBoost, scale);
+  rawScene.scale.set(scale, scale, scale);
   rawScene.position.set(
     -center.x * scale,
-    -bounds.min.y * scale * yScaleBoost,
+    -bounds.min.y * scale,
     -center.z * scale
   );
   wrapper.updateMatrixWorld(true);

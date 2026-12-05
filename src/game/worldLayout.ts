@@ -15,8 +15,8 @@ export const METERS_PER_DEG_LNG = 102150;
 
 export const WORLD_BOUNDS = {
   minX: -5200,
-  maxX: 72000,
-  minZ: -28000,
+  maxX: 76000,
+  minZ: -30000,
   maxZ: 14500,
 };
 
@@ -2643,6 +2643,9 @@ export const CHIAYI_COUNTY_LANDMARKS: ChiayiCountyLandmarkDef[] = [
   { id: 'chukou_gateway', township: '番路鄉', name: '觸口牛埔仔草原・阿里山山門', subtitle: 'Chukou Alishan Foothills', x: 44995, z: -7260, color: '#10b981', elevationM: 175, kind: 'nature' },
   { id: 'meishan_ladder', township: '梅山鄉', name: '梅山太平雲梯・三十六彎山道', subtitle: 'Meishan Taiping Suspension Bridge', x: 45300, z: -20110, color: '#38bdf8', elevationM: 225, kind: 'alpine' },
   { id: 'dapu_reservoir', township: '大埔鄉', name: '大埔曾文水庫・湖濱觀景壩', subtitle: 'Zengwen Reservoir Overlook', x: 44890, z: 8795, color: '#06b6d4', elevationM: 175, kind: 'reservoir' },
+  { id: 'liujiao_suanzhou', township: '六腳鄉', name: '六腳蒜頭糖廠・蔗埕文化園區', subtitle: 'Liujiao Suantou Sugar Mill', x: 13800, z: -12980, color: '#facc15', elevationM: 0, kind: 'civic' },
+  { id: 'xikou_oldstreet', township: '溪口鄉', name: '溪口老街・開元殿・北極殿', subtitle: 'Xikou Old Street & Temples', x: 24695, z: -24870, color: '#fb923c', elevationM: 12, kind: 'temple' },
+  { id: 'zhongpu_granary', township: '中埔鄉', name: '中埔穀倉農創園區・台18山腳線', subtitle: 'Zhongpu Granary & Foothills', x: 37400, z: -5260, color: '#84cc16', elevationM: 65, kind: 'nature' },
   { id: 'alishan_park', township: '阿里山鄉', name: '阿里山國家森林遊樂區・神木站', subtitle: 'Alishan Forest & Sacred Trees', x: 66040, z: -14735, color: '#34d399', elevationM: 2170, kind: 'alpine' },
 ];
 
@@ -2655,6 +2658,31 @@ export interface ChiayiCountyRoadDef {
 }
 
 export const CHIAYI_COUNTY_ROADS: ChiayiCountyRoadDef[] = [
+  {
+    id: 'county_157_liujiao_xikou',
+    name: '縣道157線（朴子—六腳蒜頭糖廠—新港—溪口—大林）',
+    routeCode: '縣157',
+    width: 16,
+    points: [
+      [9245, -9695],
+      [13800, -12980],
+      [19560, -19770],
+      [24695, -24870],
+      [30290, -24760],
+    ],
+  },
+  {
+    id: 'county_18_zhongpu',
+    name: '台18線阿里山公路（水上—中埔穀倉—觸口—阿里山）',
+    routeCode: '台18線',
+    width: 18,
+    points: [
+      [26410, -5600],
+      [37400, -5260],
+      [44995, -7260],
+      [66040, -14735],
+    ],
+  },
   {
     id: 'county_tai17_north',
     name: '台17線西濱公路（過溝—東石漁人碼頭—鰲鼓濕地）',
