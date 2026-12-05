@@ -1,4 +1,4 @@
-name: Deploy Budai GTA to GitHub Pages
+name: Deploy Budai GTA Game to Pages
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Setup Rust & Check Workspace
+      - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
@@ -37,13 +37,18 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
 
-      - name: Test Rust Backend & WASM Core
+      - name: Check Rust Workspace
         run: cargo test --workspace
 
-      - name: Build Game Frontend (Vite)
+      - name: Build Playable 3D Game (Vite)
         run: |
           npm install
-          npm run build
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            npx vite build --base="/"
+          else
+            npx vite build --base="/$REPO_NAME/"
+          fi
           cp dist/index.html dist/404.html
 
       - name: Setup Pages
