@@ -471,7 +471,7 @@ export const MobileHud: React.FC<MobileHudProps> = ({
               hud.policeAlert.mode === 'pursuing'
                 ? 'border-rose-500/60'
                 : hud.policeAlert.mode === 'searching'
-                  ? 'border-amber-400/50'
+                  ? 'border-[#ff2e93]/55'
                   : 'border-sky-400/45'
             }`}
           >
@@ -606,7 +606,7 @@ export const MobileHud: React.FC<MobileHudProps> = ({
                     <button
                       type="button"
                       onClick={runAndClose(() => onStartJob('taxi_fare'))}
-                      className="h-9 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 text-[10px] font-bold active:scale-95"
+                      className="h-9 rounded-lg bg-sky-500/15 border border-[#00f0ff]/50 text-sky-200 text-[10px] font-bold active:scale-95"
                     >
                       {t('mobile.jobTaxi')}
                     </button>
@@ -894,7 +894,7 @@ export const MobileHud: React.FC<MobileHudProps> = ({
                 <button
                   type="button"
                   onClick={onHorn}
-                  className="h-9 px-3 rounded-lg bg-[#070b13]/94 border border-amber-400/50 text-amber-200 text-[11px] font-bold flex items-center gap-1 active:scale-95"
+                  className="h-9 px-3 rounded-lg bg-[#070b13]/94 border border-[#ff2e93]/55 text-amber-200 text-[11px] font-bold flex items-center gap-1 active:scale-95"
                 >
                   <Volume2 className="w-3.5 h-3.5 text-amber-300" />
                   <span>{t('mobile.horn')}</span>

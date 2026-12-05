@@ -60,8 +60,8 @@ export function getAaaQualityConfig(
         bloomStrengthScale: 1.24,
         waterDetailScale: 1.35,
         waterClearcoat: 0.85,
-        pixelRatioCap: 1.5,
-        streamRadius: 900,
+        pixelRatioCap: 1.25,
+        streamRadius: 720,
         toneMappingExposure: 1.07,
       };
     case 'high':

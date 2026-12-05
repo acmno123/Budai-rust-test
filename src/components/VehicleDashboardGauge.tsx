@@ -537,7 +537,7 @@ export const VehicleDashboardGauge: React.FC<VehicleDashboardGaugeProps> = React
                       <button
                         type="button"
                         onClick={onShiftUp}
-                        className="h-4.5 px-1.5 rounded bg-[#0b1220] hover:bg-sky-500/25 border border-sky-400/40 text-[9px] font-black text-sky-300 cursor-pointer leading-none"
+                        className="h-4.5 px-1.5 rounded bg-[#0b1220] hover:bg-sky-500/25 border border-[#00f0ff]/50 text-[9px] font-black text-sky-300 cursor-pointer leading-none"
                       >
                         {t('gauge.shiftUp')}
                       </button>

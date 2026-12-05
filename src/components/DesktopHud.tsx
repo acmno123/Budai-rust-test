@@ -502,7 +502,7 @@ export const DesktopHud: React.FC<DesktopHudProps> = ({
                     setQuickOpen(false);
                     setJobsOpen((v) => !v);
                   }}
-                  className="h-10 px-3 rounded-lg bg-[#060a12]/94 hover:bg-slate-800 border border-amber-400/50 text-amber-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                  className="h-10 px-3 rounded-lg bg-[#060a12]/94 hover:bg-slate-800 border border-[#ff2e93]/55 text-amber-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                 >
                   <ClipboardList className="w-3.5 h-3.5 text-amber-400" />
                   <span>{t('hud.jobsBtn')}</span>
@@ -665,7 +665,7 @@ export const DesktopHud: React.FC<DesktopHudProps> = ({
                       setQuickOpen(false);
                       onOpenLivePartner();
                     }}
-                    className="h-10 px-3 rounded-lg bg-[#0b1220] hover:bg-slate-800 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
+                    className="h-10 px-3 rounded-lg bg-[#0b1220] hover:bg-slate-800 border border-[#00f0ff]/50 text-sky-200 text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
                   >
                     <Radio className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                     <span className="truncate">{t('hud.radioPartner')}</span>

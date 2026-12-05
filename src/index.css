@@ -38,9 +38,27 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 75% 35%, rgba(251, 191, 36, 0.26), transparent 70%),
-    radial-gradient(50% 45% at 20% 80%, rgba(56, 189, 248, 0.2), transparent 70%);
+    radial-gradient(62% 52% at 78% 28%, rgba(255, 46, 147, 0.34), transparent 68%),
+    radial-gradient(55% 48% at 30% 25%, rgba(255, 123, 84, 0.28), transparent 70%),
+    radial-gradient(52% 46% at 18% 82%, rgba(0, 240, 255, 0.24), transparent 70%);
   animation: budai-glow-drift 14s ease-in-out infinite;
+}
+
+.gta6-glass {
+  background: rgba(11, 10, 22, 0.74);
+  backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gta6-neon-btn {
+  background: linear-gradient(135deg, #ffd166 0%, #ff7b54 48%, #ff2e93 100%);
+  box-shadow: 0 0 28px rgba(255, 46, 147, 0.45), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.gta6-neon-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 36px rgba(255, 46, 147, 0.65), 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

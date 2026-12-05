@@ -2647,6 +2647,11 @@ export const CHIAYI_COUNTY_LANDMARKS: ChiayiCountyLandmarkDef[] = [
   { id: 'xikou_oldstreet', township: '溪口鄉', name: '溪口老街・開元殿・北極殿', subtitle: 'Xikou Old Street & Temples', x: 24695, z: -24870, color: '#fb923c', elevationM: 12, kind: 'temple' },
   { id: 'zhongpu_granary', township: '中埔鄉', name: '中埔穀倉農創園區・台18山腳線', subtitle: 'Zhongpu Granary & Foothills', x: 37400, z: -5260, color: '#84cc16', elevationM: 65, kind: 'nature' },
   { id: 'alishan_park', township: '阿里山鄉', name: '阿里山國家森林遊樂區・神木站', subtitle: 'Alishan Forest & Sacred Trees', x: 66040, z: -14735, color: '#34d399', elevationM: 2170, kind: 'alpine' },
+  { id: 'dongshi_aogu', township: '東石鄉', name: '東石鰲鼓濕地森林園區・觀海樓', subtitle: 'Aogu Wetland Forest Park', x: -865, z: -13790, color: '#14b8a6', elevationM: 0, kind: 'nature' },
+  { id: 'minxiong_haunted', township: '民雄鄉', name: '民雄劉家古厝・文化藝術園區', subtitle: 'Minxiong Historic Mansion', x: 26410, z: -19460, color: '#a855f7', elevationM: 18, kind: 'civic' },
+  { id: 'shuishang_airport', township: '水上鄉', name: '嘉義水上航空站・機場跑道旁', subtitle: 'Chiayi Airport Corridor', x: 24140, z: -9330, color: '#38bdf8', elevationM: 12, kind: 'station' },
+  { id: 'meishan_36bends', township: '梅山鄉', name: '梅山三十六彎・望風亭山道', subtitle: 'Meishan 36 Hairpin Bends', x: 44490, z: -20400, color: '#0ea5e9', elevationM: 320, kind: 'alpine' },
+  { id: 'zhuqi_fenqihu', township: '竹崎鄉', name: '奮起湖老街・阿里山森鐵車庫', subtitle: 'Fenqihu Old Street & Railway', x: 55010, z: -14085, color: '#f59e0b', elevationM: 1400, kind: 'alpine' },
 ];
 
 export interface ChiayiCountyRoadDef {
@@ -3009,6 +3014,19 @@ export const CHIAYI_COUNTY_ROADS: ChiayiCountyRoadDef[] = [
       [26410, -5600],
       [37400, -5260],
       [44995, -7260],
+      [66040, -14735],
+    ],
+  },
+  {
+    id: 'county_162a_fenqihu',
+    name: '梅山三十六彎—竹崎奮起湖—阿里山高山聯絡道',
+    routeCode: '縣162甲',
+    width: 14,
+    points: [
+      [44490, -20400],
+      [45300, -20110],
+      [40295, -16120],
+      [55010, -14085],
       [66040, -14735],
     ],
   },

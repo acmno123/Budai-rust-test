@@ -65,7 +65,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const latestSave = saveSlots[0] ?? null;
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col justify-between bg-gradient-to-r from-[#060911]/94 via-[#060911]/68 to-[#060911]/25 p-5 sm:p-8 md:p-12 overflow-y-auto">
+    <div className="fixed inset-0 z-20 flex flex-col justify-between bg-gradient-to-br from-[#0a0616]/94 via-[#180c29]/72 to-[#ff2e93]/18 p-5 sm:p-8 md:p-12 overflow-y-auto">
       <div aria-hidden="true" className="budai-title-glow" />
       {/* Top Bar: Location Banner + Language & Time-of-Day Switchers */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -122,45 +122,63 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           {/* Bespoke GTA-inspired Inline SVG Title Lockup */}
           <div>
             <svg
-              viewBox="0 0 650 132"
-              className="w-full max-w-[510px] h-auto drop-shadow-[0_6px_20px_rgba(0,0,0,0.88)]"
-              aria-label="布袋風雲 BUDAI COAST"
+              viewBox="0 0 680 148"
+              className="w-full max-w-[540px] h-auto drop-shadow-[0_10px_28px_rgba(255,46,147,0.42)]"
+              aria-label="布袋風雲 BUDAI COAST VI"
             >
               <defs>
-                <linearGradient id="budaiGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fde047" />
-                  <stop offset="55%" stopColor="#f59e0b" />
-                  <stop offset="100%" stopColor="#ea580c" />
+                <linearGradient id="gta6Vice" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ffd166" />
+                  <stop offset="48%" stopColor="#ff7b54" />
+                  <stop offset="100%" stopColor="#ff2e93" />
+                </linearGradient>
+                <linearGradient id="gta6Water" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#00f0ff" />
+                  <stop offset="100%" stopColor="#ff2e93" />
                 </linearGradient>
               </defs>
               <text
+                x="390"
+                y="124"
+                fill="url(#gta6Vice)"
+                opacity="0.28"
+                style={{
+                  fontFamily: '"Chakra Petch", sans-serif',
+                  fontWeight: 900,
+                  fontSize: '132px',
+                  fontStyle: 'italic',
+                }}
+              >
+                {"VI"}
+              </text>
+              <text
                 x="4"
-                y="72"
+                y="78"
                 fill="#ffffff"
-                stroke="#080c14"
-                strokeWidth="8"
+                stroke="#0c0618"
+                strokeWidth="9"
                 paintOrder="stroke"
                 style={{
                   fontFamily: '"Noto Sans TC", sans-serif',
                   fontWeight: 900,
-                  fontSize: lang === 'en' ? '54px' : '64px',
-                  letterSpacing: lang === 'en' ? '2px' : '4px',
+                  fontSize: lang === 'en' ? '56px' : '68px',
+                  letterSpacing: lang === 'en' ? '3px' : '5px',
                 }}
               >
                 {lang === 'en' ? 'BUDAI COAST' : '布袋風雲'}
               </text>
               <text
-                x="6"
-                y="118"
-                fill="url(#budaiGold)"
-                stroke="#080c14"
+                x="8"
+                y="126"
+                fill="url(#gta6Water)"
+                stroke="#0c0618"
                 strokeWidth="6"
                 paintOrder="stroke"
                 style={{
                   fontFamily: '"Chakra Petch", sans-serif',
-                  fontWeight: 700,
+                  fontWeight: 800,
                   fontSize: lang === 'en' ? '26px' : '30px',
-                  letterSpacing: '2px',
+                  letterSpacing: '3px',
                   fontStyle: 'italic',
                 }}
               >
@@ -179,7 +197,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               onClick={() => onSelectPlatform('desktop')}
               className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                 platform === 'desktop'
-                  ? 'bg-[#0d1629] border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.18)]'
+                  ? 'gta6-glass border-[#ff2e93] shadow-[0_0_28px_rgba(255,46,147,0.32)]'
                   : 'bg-[#090f1b]/92 border-white/12 hover:border-white/30'
               }`}
             >
@@ -204,7 +222,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               onClick={() => onSelectPlatform('tablet')}
               className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                 platform === 'tablet'
-                  ? 'bg-[#0d1629] border-sky-400 shadow-[0_0_24px_rgba(56,189,248,0.18)]'
+                  ? 'gta6-glass border-[#00f0ff] shadow-[0_0_28px_rgba(0,240,255,0.28)]'
                   : 'bg-[#090f1b]/92 border-white/12 hover:border-white/30'
               }`}
             >
